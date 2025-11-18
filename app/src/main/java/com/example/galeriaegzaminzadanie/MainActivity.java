@@ -57,8 +57,13 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                indeksaktualny = Integer.parseInt(textfortnite.getText().toString());
-                zdjecie.setImageResource(zdjecia[indeksaktualny]);
+                if (!textfortnite.getText().toString().isEmpty()){
+                    indeksaktualny = Integer.parseInt(textfortnite.getText().toString());
+                    if (indeksaktualny >= 0 && indeksaktualny < zdjecia.length){
+                        zdjecie.setImageResource(zdjecia[indeksaktualny]);
+                    }
+                }
+
             }
 
             @Override
@@ -68,21 +73,20 @@ public class MainActivity extends AppCompatActivity {
         switch2.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
-                if (b){
+                if (b) {
                     mejn.setBackgroundColor(getResources().getColor(R.color.niebieski));
-                }
-                else {
+                } else {
                     mejn.setBackgroundColor(getResources().getColor(R.color.green));
 
                 }
             }
         });
+
         lewo.setOnClickListener(v -> {
             if (indeksaktualny > 0) {
                 indeksaktualny--;
 
-            }
-            else {
+            } else {
                 indeksaktualny = 3;
             }
             ustawObrazek();
@@ -92,14 +96,12 @@ public class MainActivity extends AppCompatActivity {
             if (indeksaktualny < zdjecia.length - 1) {
                 indeksaktualny++;
 
-            }
-            else {
-                indeksaktualny=0;
+            } else {
+                indeksaktualny = 0;
             }
             ustawObrazek();
 
         });
-
 
 
     }
